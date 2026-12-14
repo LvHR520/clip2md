@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Getting started with widgets</title>
+  <style>.hero { color: rebeccapurple; }</style>
+  <script src="/static/app.js"></script>
+</head>
+<body class="docs">
+  <header class="site-header">
+    <a href="/">Widgets</a>
+    <nav><a href="/docs">Docs</a><a href="/blog">Blog</a></nav>
+  </header>
+
+  <main id="content">
+    <article>
+      <h1>Getting started with widgets</h1>
+      <p class="lede">A widget is a <em>small</em> object that does <strong>one</strong>
+      thing. This guide takes about ten minutes.</p>
+
+      <h2>Install</h2>
+      <p>Run <code>widget init</code> in an empty directory, then edit
+      <code>widget.toml</code>. The full list of options is in the
+      <a href="reference/options.html">reference</a>.</p>
+
+      <pre><code class="language-python">from widget import Widget
+
+w = Widget(name="demo")
+w.run(times=3)
+</code></pre>
+
+      <h2>Steps</h2>
+      <ol>
+        <li>Install the CLI</li>
+        <li>Create a project
+          <ul>
+            <li>Pick a name</li>
+            <li>Choose a template</li>
+          </ul>
+        </li>
+        <li>Run it</li>
+      </ol>
+
+      <h2>Supported platforms</h2>
+      <table>
+        <thead>
+          <tr><th>Platform</th><th align="center">Status</th><th align="right">Since</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Windows</td><td align="center">stable</td><td align="right">1.0</td></tr>
+          <tr><td>Linux</td><td align="center">beta</td><td align="right">1.2</td></tr>
+          <tr><td>macOS</td><td align="center">beta</td><td align="right">1.2</td></tr>
+        </tbody>
+      </table>
+
+      <blockquote>
+        <p>Widgets are cheap to make and expensive to maintain.</p>
+        <p>— the maintainers</p>
+      </blockquote>
+
+      <figure>
+        <img src="/img/widget.png" alt="A widget on a desk" title="Widget">
+        <figcaption>A widget, roughly life size.</figcaption>
+      </figure>
+
+      <p>Questions? <a href="mailto:help@example.com">Email us</a> or open an issue.
+      Read the <a href="/faq">FAQ</a> first.</p>
+    </article>
+  </main>
+
+  <aside class="sidebar"><h3>Related</h3><ul><li>Widgets at scale</li></ul></aside>
+  <footer><p>&copy; 2026 Example Corp. <a href="/privacy">Privacy</a></p></footer>
+</body>
+</html>

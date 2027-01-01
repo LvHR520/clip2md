@@ -3,6 +3,11 @@
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## v0.2.0 - 2027-01-01
+
+- 保留微信 data-src 和 Substack data-attrs 等懒加载图片链接，支持相对地址和图片计数。
+- 新增双图样例和回归测试。发布工作流在归档前运行测试。
+
 ## v0.1.0 - 2026-12-14
 
 ### 新增

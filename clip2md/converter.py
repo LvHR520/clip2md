@@ -6,6 +6,7 @@ document: headings, paragraphs, lists, tables, code, quotes and links survive;
 scripts, nav bars, footers and other page furniture do not.
 """
 
+import json
 import re
 from html.parser import HTMLParser
 from urllib.parse import urljoin
@@ -52,6 +53,37 @@ TIGHT_BLOCKS = {"li", "td", "th", "dt", "dd", "figcaption", "caption", "option"}
 
 # Survives whitespace collapsing, then becomes a real hard break (or <br>).
 HARD_BREAK = "\ue000"
+
+
+def _image_source(node):
+    src = (node.get("src") or "").strip()
+    if src and not src.lower().startswith("data:"):
+        return src
+
+    def candidates():
+        for attr in ("data-src", "data-original", "data-lazy-src"):
+            yield node.get(attr)
+        raw = node.get("data-attrs")
+        if raw:
+            try:
+                metadata = json.loads(raw)
+            except (ValueError, RecursionError):
+                return
+            if isinstance(metadata, dict):
+                yield metadata.get("src")
+
+    for value in candidates():
+        if not isinstance(value, str):
+            continue
+        value = value.strip()
+        if not value or re.search(r"[\x00-\x1f<>\\]", value):
+            continue
+        if re.match(r"^[a-z][a-z0-9+.-]*:", value, re.I) and not re.match(
+                r"^https?://", value, re.I):
+            continue
+        return value
+    return ""
+
 
 
 class Node(object):
@@ -449,14 +481,14 @@ class Converter(object):
         return "[" + label + "](" + href + ")"
 
     def image(self, node):
-        src = (node.get("src") or "").strip()
-        if not self.images or not src or src.lower().startswith("data:"):
+        src = _image_source(node) if self.images else ""
+        if not src:
             return ""
         src = self.absolutize(src)
         alt = _collapse(node.get("alt") or "").strip()
         title = (node.get("title") or "").strip()
         suffix = ' "' + title.replace('"', '\\"') + '"' if title else ""
-        if " " in src or "(" in src:
+        if " " in src or "(" in src or ")" in src:
             src = "<" + src + ">"
         self.stats.images += 1
         return "![" + alt + "](" + src + suffix + ")"

@@ -30,12 +30,14 @@ pip install .
 # 1. 语法
 python -m compileall -q clip2md
 
-# 2. 单元测试（44 个，覆盖解析、渲染、CLI、编码）
+# 2. 单元测试（52 个，覆盖解析、渲染、CLI、编码）
 python -m unittest discover -s tests
 
 # 3. 核心链路：真实页面样例 -> Markdown，并检查关键结构
 python -m clip2md --file examples/article.html --stats | Out-Null
 python -m clip2md --file examples/demo-page.html | Select-String '^\| Platform'
+
+python -m clip2md --file examples/lazy.html --stats  # Lake 和 Trail，2 images
 
 # 4. 发布闸门（和 CI 跑同一份脚本）
 powershell -NoProfile -ExecutionPolicy Bypass -File .github\gate.ps1 -RepoPath . -ForRelease

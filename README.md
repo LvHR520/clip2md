@@ -1,8 +1,16 @@
 # clip2md
 
-> Paste a page into your notes without the page coming with it: HTML in, clean Markdown out, from the clipboard, a file or a pipe.
+**English:** Convert HTML to Markdown offline and keep lazy-loaded image links from WeChat and Substack.
 
-![clip2md converting a release-notes page: the nav, script and footer are dropped, the table and code block are kept](docs/demo.gif)
+> 将网页正文转成 Markdown，保留微信和 Substack 文章中的懒加载图片链接。
+
+![Two lazy image links recovered from saved HTML](docs/lazy.gif)
+
+```sh
+git clone https://github.com/LvHR520/clip2md.git
+cd clip2md
+python -m clip2md --file examples/lazy.html
+```
 
 ## Quick facts
 
@@ -15,6 +23,8 @@
 | Exit code | `0` converted, `1` nothing to convert, `2` bad input |
 | Install | `python -m clip2md` runs from a clone; `pip install .` adds the `clip2md` command |
 
+![Full page conversion](docs/demo.gif)
+
 ## Quick start
 
 ```powershell
@@ -24,6 +34,23 @@ cd clip2md
 python -m clip2md --file examples/demo-page.html --stats
 Get-Clipboard -Raw | python -m clip2md - --out notes.md
 ```
+
+## 网页转 Markdown 时保留懒加载图片
+
+保存文章后，图片地址可能藏在自定义属性里。运行上面的示例，正文中应出现
+Lake 和 Trail 两个图片链接。普通 src 优先。缺失、为空或为 data: 占位图时，
+依次尝试 data-src、data-original、data-lazy-src 和 data-attrs JSON 的 src。
+相对地址可配合 `--base-url https://example.org/`。用 `--no-images` 可跳过图片。
+
+### 已知限制
+
+只保留链接，不下载图片。示例域名仅演示转换。无法识别外链占位图、仅有 srcset 的图片
+或需要脚本生成的地址。打开 Markdown 时，阅读器可能联网加载图片。
+
+A normal src wins. For absent, blank or data URI sources, the converter checks
+`data-src`, `data-original`, `data-lazy-src`, then the JSON `src` in `data-attrs`.
+It writes links only. Remote placeholders and srcset-only images are outside this fallback.
+
 
 ## Why this exists
 
@@ -111,7 +138,7 @@ text and typographic punctuation survive a pipe into another program.
 ## Development
 
 ```powershell
-python -m unittest discover -s tests      # 44 tests, standard library only
+python -m unittest discover -s tests      # 52 tests, standard library only
 python -m clip2md --file examples/article.html --stats
 ```
 

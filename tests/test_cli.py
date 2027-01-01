@@ -106,7 +106,7 @@ class TestCliStdin(unittest.TestCase):
     def test_version(self):
         proc = self.run_clip(["--version"], "")
         self.assertEqual(proc.returncode, 0)
-        self.assertIn("clip2md 0.1.0", proc.stdout)
+        self.assertIn("clip2md 0.2.0", proc.stdout)
 
     def test_help(self):
         proc = self.run_clip(["--help"], "")
